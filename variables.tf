@@ -13,6 +13,11 @@ Optional:
     - subscription_required
     - subscriptions_limit
     - terms
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -26,6 +31,12 @@ EOT
     subscription_required = optional(bool)
     subscriptions_limit   = optional(number)
     terms                 = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
